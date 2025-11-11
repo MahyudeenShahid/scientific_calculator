@@ -1,0 +1,816 @@
+/* NovaCalc — revamped responsive styling
+   Implements unified gradients, neumorphic shadows, uniform button sizing,
+   responsive layout, accessible touch targets, tooltips and history styling.
+*/
+
+:root {
+    --bg-1: #061226;
+    /* dark navy */
+    --bg-2: #07161f;
+    /* darker */
+    --card: rgba(255, 255, 255, 0.02);
+    --muted: #9aa4b2;
+
+    /* unified palettes */
+    --primary-1: #1e90ff;
+    /* blue */
+    --primary-2: #2be7ff;
+    /* cyan */
+    --sci-1: #1fbfa0;
+    /* teal */
+    --sci-2: #7cd96a;
+    /* green */
+    --adv-1: #8a63ff;
+    /* purple */
+    --adv-2: #ff7bbd;
+    /* pink */
+    --danger-1: #ff6b6b;
+    /* red */
+    --danger-2: #ff9a5c;
+    /* orange */
+
+    --btn-radius: 14px;
+    --btn-size: 60px;
+    /* target hit area 48-64, choose 60 */
+}
+
+/* Reset and base */
+* {
+    box-sizing: border-box
+}
+
+
+
+body {
+    margin: 0;
+    font-family: 'Poppins', Inter, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    background: linear-gradient(135deg, var(--bg-1), var(--bg-2));
+    background-image: linear-gradient(135deg, rgba(6, 18, 38, 1) 0%, rgba(7, 22, 31, 1) 45%), radial-gradient(800px 400px at 8% 10%, rgba(43, 92, 255, 0.04), transparent);
+    color: #e6eef8;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+/* Smooth transition when toggling theme */
+body {
+    transition: background 320ms linear, color 240ms linear
+}
+
+.app {
+    width: 100%;
+    max-width: 1100px
+}
+
+.layout {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+    justify-content: center
+}
+
+/* Calculator card */
+.calculator {
+    flex: 1;
+    max-width: 720px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0.01));
+    border-radius: 18px;
+    padding: 20px;
+    box-shadow: 20px 20px 40px rgba(2, 6, 23, 0.65), -8px -8px 18px rgba(255, 255, 255, 0.02) inset;
+    border: 1px solid rgba(255, 255, 255, 0.03)
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 18px
+}
+
+.brand-title {
+    font-weight: 800;
+    font-size: 28px;
+    line-height: 1
+}
+
+.brand-grad {
+    background: linear-gradient(135deg, var(--primary-1), var(--primary-2));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent
+}
+
+.subtitle {
+    margin: 0;
+    color: var(--muted);
+    font-size: 13px
+}
+
+/* Display */
+.display-wrap {
+    position: relative;
+    margin-bottom: 14px;
+    border-radius: 12px;
+    padding: 10px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.015), rgba(255, 255, 255, 0.01));
+    backdrop-filter: blur(6px);
+    border: 1px solid rgba(255, 255, 255, 0.03)
+}
+
+.display {
+    font-size: 42px;
+    font-weight: 800;
+    text-align: right;
+    padding: 12px 16px;
+    min-height: 72px;
+    color: #f4fbff
+}
+
+.display small {
+    display: block;
+    font-size: 12px;
+    color: var(--muted)
+}
+
+.mem {
+    position: absolute;
+    left: 14px;
+    top: 12px;
+    color: var(--muted);
+    font-size: 13px
+}
+
+.mem.has-memory::after {
+    content: '';
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--primary-1), var(--primary-2));
+    display: inline-block;
+    margin-left: 8px;
+    box-shadow: 0 6px 14px rgba(43, 231, 255, 0.12)
+}
+
+/* Controls toolbar */
+.controls {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    margin-bottom: 12px
+}
+
+.memory-group,
+.primary-controls,
+.tools {
+    display: flex;
+    gap: 8px;
+    align-items: center
+}
+
+.tools {
+    margin-left: auto
+}
+
+.control-btn {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0.01));
+    color: var(--muted);
+    padding: 8px 12px;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.03);
+    font-weight: 700;
+    cursor: pointer;
+    min-height: 40px
+}
+
+.control-btn[aria-label] {
+    font-size: 13px
+}
+
+.control-btn.danger {
+    background: linear-gradient(135deg, var(--danger-1), var(--danger-2));
+    color: white
+}
+
+.toggle-btn {
+    min-width: 52px;
+    height: 40px;
+    border-radius: 999px;
+    padding: 6px 12px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    background: linear-gradient(90deg, rgba(255, 255, 255, 0.01), rgba(255, 255, 255, 0.02));
+    border: 1px solid rgba(255, 255, 255, 0.03);
+    font-weight: 700
+}
+
+.toggle-btn.active {
+    background: linear-gradient(135deg, var(--primary-1), var(--primary-2));
+    color: white;
+    box-shadow: 0 8px 26px rgba(43, 231, 255, 0.12);
+    transform: translateY(-2px)
+}
+
+.toggle-btn:focus {
+    outline: none
+}
+
+/* keypad layout */
+.pad {
+    display: flex;
+    gap: 16px
+}
+
+.pad-left {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(72px, 1fr));
+    gap: 12px;
+    width: 340px
+}
+
+.pad-right {
+    flex: 1
+}
+
+.row {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 12px
+}
+
+.btn {
+    border-radius: var(--btn-radius);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 16px;
+    cursor: pointer;
+    user-select: none;
+    border: none;
+    color: #061225;
+    transition: transform .08s ease, box-shadow .12s, filter .12s
+}
+
+.btn:focus {
+    outline: none;
+    box-shadow: 0 6px 18px rgba(124, 92, 255, 0.08) inset
+}
+
+.btn.kbd-press {
+    transform: scale(0.95);
+    box-shadow: 4px 6px 18px rgba(2, 6, 23, 0.5) inset
+}
+
+/* Neumorphic shadows: light top-left, dark bottom-right */
+.btn {
+    box-shadow: -6px -6px 12px rgba(255, 255, 255, 0.02), 10px 10px 22px rgba(2, 6, 23, 0.55)
+}
+
+.btn:hover {
+    transform: translateY(-3px);
+    box-shadow: -10px -10px 20px rgba(255, 255, 255, 0.03), 14px 14px 30px rgba(2, 6, 23, 0.6)
+}
+
+.btn:active {
+    transform: scale(0.95)
+}
+
+/* primary ops (numbers & basic) */
+.op {
+    background: linear-gradient(135deg, #f6f9ff, #e6f4ff);
+    color: #062033
+}
+
+.pad-left .btn,
+.pad-right .btn {
+    min-width: 0;
+    width: 100%;
+}
+
+.pad-left {
+    grid-auto-rows: var(--btn-size);
+}
+
+.pad-left .btn,
+.pad-left .sci,
+.pad-right .btn {
+    /* aspect-ratio: 1 / 1;  */
+    display: flex;
+    align-items: center;
+    justify-content: center
+}
+
+/* ensure per-button custom padding does not break sizing */
+.sci {
+    padding: 0;
+}
+
+.op:hover {
+    filter: brightness(1.03)
+}
+
+/* ----------------------------
+   Scientific Function Buttons
+---------------------------- */
+.sci {
+    color: #fff;
+    font-weight: 600;
+    font-size: 1rem;
+    border: none;
+    border-radius: 12px;
+    padding: 0;
+    /* sizing handled by grid / aspect-ratio */
+    cursor: pointer;
+    transition: all 0.18s ease;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.18);
+    text-align: center;
+    user-select: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+}
+
+/* Hover effect */
+.sci:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+}
+
+/* Trigonometric */
+.sci.sin {
+    background: linear-gradient(135deg, #ff416c, #ff4b2b);
+}
+
+/* pink-red */
+.sci.cos {
+    background: linear-gradient(135deg, #6a11cb, #2575fc);
+}
+
+/* purple-blue */
+.sci.tan {
+    background: linear-gradient(135deg, #f7971e, #ffd200);
+}
+
+/* orange-yellow */
+
+/* Inverse trig */
+.sci.asin {
+    background: linear-gradient(135deg, #00c3ff, #ffff1c);
+}
+
+/* cyan-yellow */
+.sci.acos {
+    background: linear-gradient(135deg, #ffafbd, #ffc3a0);
+}
+
+/* pink-peach */
+.sci.atan {
+    background: linear-gradient(135deg, #fbc2eb, #a6c1ee);
+}
+
+/* lilac-blue */
+
+/* Logarithmic / exponential */
+.sci.log {
+    background: linear-gradient(135deg, #00c6ff, #0072ff);
+}
+
+/* sky-blue */
+.sci.ln {
+    background: linear-gradient(135deg, #7f00ff, #e100ff);
+}
+
+/* purple-magenta */
+.sci.exp {
+    background: linear-gradient(135deg, #43cea2, #185a9d);
+}
+
+/* teal-blue */
+
+/* Power */
+.sci.pow {
+    background: linear-gradient(135deg, #f953c6, #b91d73);
+}
+
+/* pink-purple */
+
+/* Special constants */
+/* Square root - fresh green gradient */
+.sci.sqrt {
+    background: linear-gradient(135deg, #32a852, #a8e063);
+    /* green shades for math/square root */
+    color: #fff;
+}
+
+/* Pi - deep cosmic gradient */
+.sci.pi {
+    background: linear-gradient(135deg, #6f00ff, #b800ff);
+    /* deep purple-magenta for π */
+    color: #fff;
+}
+
+.sci.e {
+    background: linear-gradient(135deg, #89f7fe, #66a6ff);
+}
+
+/* light blue */
+
+/* Square root */
+
+
+/* Optional: active state */
+.sci:active {
+    transform: scale(0.97);
+    box-shadow: 0 3px 6px rgba(0, 0, 0, 0.2);
+}
+
+/* advanced ops group (purple/pink) */
+.btn.adv {
+    background: linear-gradient(135deg, var(--adv-1), var(--adv-2));
+    color: white
+}
+
+/* danger controls */
+.control-btn.danger {
+    background: linear-gradient(135deg, var(--danger-1), var(--danger-2));
+    color: white
+}
+
+/* equals emphasis */
+.equals {
+    background: linear-gradient(135deg, var(--primary-1), var(--primary-2));
+    color: white;
+    font-size: 20px;
+    font-weight: 800;
+    position: relative
+}
+
+.equals::after {
+    content: '';
+    position: absolute;
+    left: -8px;
+    top: -8px;
+    right: -8px;
+    bottom: -8px;
+    border-radius: 18px;
+    box-shadow: 0 20px 60px rgba(43, 231, 255, 0.08);
+    opacity: 0;
+    transition: opacity .12s
+}
+
+.equals:hover::after {
+    opacity: 1
+}
+
+/* gradient text examples */
+.brand-grad,
+.toggle-btn.gradient-text {
+    background: linear-gradient(135deg, var(--primary-1), var(--primary-2));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent
+}
+
+/* History panel */
+.sidebar {
+    width: 300px;
+    max-width: 80vw
+}
+
+.history-card,
+.info-card {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.015), rgba(255, 255, 255, 0.01));
+    border-radius: 12px;
+    padding: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.04);
+    backdrop-filter: blur(6px);
+    margin-top: 20px;
+}
+
+.history-card h3 {
+    margin: 0 0 8px 0
+}
+
+.history-list {
+    list-style: none;
+    padding: 6px;
+    margin: 0;
+    max-height: 420px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+.history-list::-webkit-scrollbar {
+    display: none;
+    width: 0;
+    height: 0;
+}
+
+.history-list li {
+    padding: 10px 12px;
+    border-radius: 10px;
+    margin-bottom: 10px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.01), rgba(255, 255, 255, 0.02));
+    cursor: pointer;
+    border: 1px solid rgba(255, 255, 255, 0.04);
+    transition: transform .12s ease, box-shadow .12s;
+    white-space: normal;
+    overflow-wrap: anywhere
+}
+
+.history-list li:hover {
+    transform: translateX(6px);
+    box-shadow: 0 8px 18px rgba(2, 6, 23, 0.35)
+}
+
+/* tooltips rely on title attribute (native) */
+
+/* small UI dividers */
+.divider {
+    height: 1px;
+    background: linear-gradient(90deg, rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0.01));
+    margin: 8px 0
+}
+
+/* accessibility: larger hit area */
+.btn {
+    min-height: var(--btn-size);
+    padding: 0 12px
+}
+
+/* ensure right-pad rows distribute buttons evenly */
+.pad-right .row .btn {
+    flex: 1
+}
+
+/* responsive behavior */
+@media (max-width:980px) {
+    .layout {
+        flex-direction: column;
+        align-items: center
+    }
+
+    .sidebar {
+        width: 100%;
+        order: 2
+    }
+
+    .calculator {
+        max-width: 720px;
+        width: 96%
+    }
+
+    .pad-left {
+        width: 100%;
+        grid-template-columns: repeat(3, 1fr)
+    }
+}
+
+@media (max-width:720px) {
+    :root {
+        --btn-size: 56px
+    }
+
+    .display {
+        font-size: 32px
+    }
+
+    .brand-title {
+        font-size: 22px
+    }
+
+    .pad {
+        flex-direction: column
+    }
+
+    .pad-right .row {
+        flex-wrap: wrap
+    }
+}
+
+/* very small screens: make left pad 2 columns and slightly smaller buttons */
+@media (max-width:480px) {
+    :root {
+        --btn-size: 52px
+    }
+
+    .pad-left {
+        grid-template-columns: repeat(2, 1fr)
+    }
+
+    .display {
+        font-size: 28px
+    }
+
+    .brand-title {
+        font-size: 20px
+    }
+
+    .controls {
+        flex-wrap: wrap;
+        gap: 8px
+    }
+
+    .tools {
+        width: 100%;
+        justify-content: flex-end
+    }
+
+    .history-card,
+    .info-card {
+        padding: 10px
+    }
+}
+
+/* Light theme overrides — script toggles body[data-theme='light'] */
+body[data-theme='light'] {
+    --bg-1: #f3f8ff;
+    --bg-2: #e9f6ff;
+    --card: rgba(10, 24, 40, 0.03);
+    --muted: #4b5b6a;
+    --primary-1: #0066ff;
+    --primary-2: #00c6ff;
+    --sci-1: #1fbfa0;
+    --sci-2: #7cd96a;
+    --adv-1: #6e4bff;
+    --adv-2: #ff6fae;
+    --danger-1: #ff5a5a;
+    --danger-2: #ff8a3d;
+    color: #08203a;
+    background-image: linear-gradient(135deg, var(--bg-1) 0%, var(--bg-2) 60%), radial-gradient(800px 400px at 8% 10%, rgba(0, 120, 255, 0.03), transparent);
+}
+
+/* Lighter calculator card in light theme */
+body[data-theme='light'] .calculator {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.9), rgba(250, 250, 255, 0.92));
+    box-shadow: 8px 10px 22px rgba(12, 24, 40, 0.06);
+    border: 1px solid rgba(2, 6, 23, 0.04);
+}
+
+body[data-theme='light'] .display-wrap {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.95), rgba(250, 250, 255, 0.98));
+}
+
+body[data-theme='light'] .display {
+    color: #062033
+}
+
+body[data-theme='light'] .btn {
+    box-shadow: -6px -6px 12px rgba(255, 255, 255, 0.7), 10px 10px 22px rgba(2, 6, 23, 0.06)
+}
+
+body[data-theme='light'] .op {
+    background: linear-gradient(135deg, #f0f8ff, #dff4ff);
+    color: #062033
+}
+
+body[data-theme='light'] .control-btn {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.96), rgba(250, 250, 255, 0.98));
+    color: var(--muted);
+    border: 1px solid rgba(2, 6, 23, 0.04)
+}
+
+/* History card tweaks for mobile when stacked */
+@media (max-width:980px) {
+    .sidebar {
+        width: 100%;
+        margin-top: 12px
+    }
+
+    .history-card {
+        max-width: 100%
+    }
+}
+
+/* focus glow when typing from keyboard (applied by JS) */
+.btn.focus-glow {
+    box-shadow: 0 12px 30px rgba(124, 92, 255, 0.12), -6px -6px 12px rgba(255, 255, 255, 0.02) inset;
+    transform: translateY(-2px)
+}
+
+/* decorative per-button accents and subtle entrance */
+@keyframes floatUp {
+    0% {
+        transform: translateY(6px);
+        opacity: 0;
+    }
+
+    60% {
+        transform: translateY(-4px);
+        opacity: 1;
+    }
+
+    100% {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+
+/* polish display and calculator visual */
+.calculator {
+    position: relative;
+    border-radius: 20px;
+    padding: 22px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0.01));
+    box-shadow: 0 30px 80px rgba(2, 6, 23, 0.6), inset -8px -8px 20px rgba(255, 255, 255, 0.02)
+}
+
+.display {
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 1px
+}
+
+.display-wrap {
+    border-radius: 14px
+}
+
+/* right sidebar: stick to top on tall screens */
+.sidebar {
+    position: relative
+}
+
+.history-card {
+    position: sticky;
+    top: 20px
+}
+
+/* subtle vignette around calculator to match screenshot */
+.calculator::before {
+    content: '';
+    position: absolute;
+    pointer-events: none;
+    inset: auto 0 0 0;
+    height: 180px;
+    background: linear-gradient(180deg, transparent, rgba(0, 0, 0, 0.06));
+    border-bottom-left-radius: 18px;
+    border-bottom-right-radius: 18px
+}
+
+/* slightly larger footer spacing */
+.footer {
+    margin-top: 16px
+}
+
+/* subtle hover/active transitions for gradients */
+.sci:hover,
+.op:hover,
+.control-btn:hover {
+    filter: brightness(1.03)
+}
+
+.sci:active,
+.op:active {
+    filter: brightness(0.96)
+}
+
+/* ARIA visible focus */
+.btn:focus-visible {
+    outline: 2px solid rgba(124, 92, 255, 0.14);
+    outline-offset: 3px
+}
+
+/* ensure text contrast for small elements */
+.history-card small,
+.info-card small {
+    color: var(--muted)
+}
+
+/* end of stylesheet */
+#factBtn {
+    background: linear-gradient(135deg, #ff6ec7, #845ec2);
+    color: #fff;
+    font-weight: 700;
+    font-size: 1.05rem;
+    border: none;
+    border-radius: 12px;
+    padding: 0;
+    /* sizing controlled by grid */
+    cursor: pointer;
+    text-transform: none;
+    letter-spacing: 0.4px;
+    box-shadow: 0 8px 20px rgba(255, 110, 199, 0.12);
+    transition: transform .18s ease, box-shadow .18s;
+    position: relative;
+    overflow: hidden;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Hover animation - subtle lift */
+#factBtn:hover {
+    box-shadow: 0 12px 26px rgba(255, 110, 199, 0.16);
+    transform: translateY(-4px);
+}

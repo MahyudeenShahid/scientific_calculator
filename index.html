@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Scientific Calculator — Cool UI</title>
+  <!-- Modern geometric font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="app">
+    <header class="brand">
+      <h1 class="brand-title"><span class="brand-grad">Mahyudeen</span> Shahid</h1>
+      <p class="subtitle">Scientific Calculator — sleek UI & animations</p>
+    </header>
+
+    <div class="layout">
+    <section class="calculator">
+      <div class="display-wrap">
+        <div id="result" class="display">0</div>
+        <div id="memory-indicator" class="mem"></div>
+      </div>
+
+      <div class="controls">
+        <div class="memory-group">
+          <button id="mPlus" class="control-btn">M+</button>
+          <button id="mMinus" class="control-btn">M-</button>
+          <button id="mRecall" class="control-btn">MR</button>
+          <button id="mClear" class="control-btn">MC</button>
+        </div>
+
+        <div class="primary-controls">
+          <button id="backBtn" class="control-btn">Back</button>
+          <button id="clearBtn" class="control-btn">C</button>
+          <button id="delBtn" class="control-btn">⌫</button>
+          <button id="plusminus" class="control-btn">±</button>
+        </div>
+
+        <div class="tools">
+          <button id="copyBtn" class="control-btn">Copy</button>
+          <button id="clearHistoryBtn" class="control-btn">Clear History</button>
+          <!-- Theme toggle as button -->
+          <button id="themeToggleBtn" class="control-btn toggle-btn" aria-pressed="false">🌙</button>
+          <!-- DEG/RAD toggle as button (DEG active by default) -->
+          <button id="degToggleBtn" class="control-btn toggle-btn active" aria-pressed="true">DEG</button>
+        </div>
+      </div>
+
+      <div class="pad">
+        <div class="pad-left" role="group" aria-label="Scientific functions">
+          <button class="btn sci sin" title="sin — Sine" aria-label="sin">sin</button>
+          <button class="btn sci cos" title="cos — Cosine" aria-label="cos">cos</button>
+          <button class="btn sci tan" title="tan — Tangent" aria-label="tan">tan</button>
+          <button class="btn sci asin" title="asin — Inverse Sine" aria-label="asin">asin</button>
+          <button class="btn sci acos" title="acos — Inverse Cosine" aria-label="acos">acos</button>
+          <button class="btn sci atan" title="atan — Inverse Tangent" aria-label="atan">atan</button>
+          <button class="btn sci ln" title="ln — Natural Log" aria-label="ln">ln</button>
+          <button class="btn sci log" title="log — Log base 10" aria-label="log">log</button>
+          <button class="btn sci sqrt" title="sqrt — Square Root" aria-label="sqrt">√</button>
+          <button class="btn sci exp" title="exp — Exponential" aria-label="exp">exp</button>
+          <button id="piBtn" class="btn sci pi" title="π — Pi constant" aria-label="pi">π</button>
+          <button id="eBtn" class="btn sci e" title="e — Euler's number" aria-label="e">e</button>
+        </div>
+
+        <div class="pad-right">
+          <div class="row top-row">
+            <button id="lpar" class="btn op" title="(" aria-label="left parenthesis">(</button>
+            <button id="rpar" class="btn op" title=")" aria-label="right parenthesis">)</button>
+            <button id="factBtn" class="btn sci" title="fact — Factorial" aria-label="factorial">fact</button>
+            <button id="modBtn" class="btn op" title="mod — Modulo" aria-label="modulo">mod</button>
+          </div>
+          <div class="row">
+            <button class="btn op">7</button>
+            <button class="btn op">8</button>
+            <button class="btn op">9</button>
+            <button class="btn op">/</button>
+          </div>
+          <div class="row">
+            <button class="btn op">4</button>
+            <button class="btn op">5</button>
+            <button class="btn op">6</button>
+            <button class="btn op">*</button>
+          </div>
+          <div class="row">
+            <button class="btn op">1</button>
+            <button class="btn op">2</button>
+            <button class="btn op">3</button>
+            <button class="btn op">-</button>
+          </div>
+          <div class="row">
+            <button class="btn op">0</button>
+            <button class="btn op">.</button>
+            <button id="powBtn" class="btn sci pow">x^y</button>
+            <button class="btn op">+</button>
+          </div>
+          <div class="row bottom-row">
+            <button id="ansBtn" class="btn ans" title="ANS — Last answer" aria-label="ans">ANS</button>
+            <button id="percBtn" class="btn op" title="% — Percent" aria-label="percent">%</button>
+            <button id="equals" class="btn equals" title="Equals" aria-label="equals">=</button>
+          </div>
+        </div>
+      </div>
+
+      <footer class="footer">
+        <small>History (last 10) stored locally. Back recovers older results one-by-one.</small>
+      </footer>
+    </section>
+
+    <aside class="sidebar" aria-label="History and tips">
+      <div class="history-card">
+        <h3>History</h3>
+        <ul id="historyList" class="history-list"></ul>
+      </div>
+      <div class="info-card">
+        <h4>Tips</h4>
+        <ul>
+          <li>Use ANS to reuse last result</li>
+          <li>Toggle DEG for trig functions</li>
+          <li>Click a history item to recover it</li>
+        </ul>
+      </div>
+    </aside>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
